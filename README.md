@@ -119,8 +119,9 @@ A project admin opens **Apps** in the project, configures the app (here, sets
 
 When the app is installed, PLai shows a **service key** once. This demo does not
 use it: it is for server-to-server calls without a user, such as one of the
-project's agents calling your app. See the package documentation if you need
-it.
+project's agents calling your app through an HTTP tool. The package
+documentation explains
+[how the service key works and when to use it](https://github.com/plaisolutions/ui/tree/main/packages/app-client#calls-without-a-user-the-service-key).
 
 ### 3. Open it
 
