@@ -80,6 +80,7 @@ app/
   embed/ask-agent.tsx   the UI: talks to the dashboard and to /api/*
   api/session/route.ts  who opened the app (never returns the config)
   api/ask/route.ts      verify → read agent_id → project token → invoke
+  .well-known/plai-app.json/route.ts   the app's manifest
   page.tsx              what you see if you open the app outside PLai
 lib/
   plai.ts               the PLai server client (server only)
@@ -92,8 +93,25 @@ tests/                  route tests against a fake PLai API
 
 ### 1. Register it
 
-Registering an app in PLai's catalog is **not self-service yet**: ask the PLai
-team to register yours. Send them:
+The app describes itself in its **manifest**, served at
+`/.well-known/plai-app.json`
+([`app/.well-known/plai-app.json/route.ts`](app/.well-known/plai-app.json/route.ts)):
+its name, description, category, the embed page and the settings a project
+admin fills in (here, `agent_id`). The embed page's URL is built from the
+origin the request came to, because PLai requires it to be on the manifest's
+origin. Check yours with:
+
+```bash
+curl https://<your-domain>/.well-known/plai-app.json
+```
+
+PLai is adding self-service registration: an organization admin will paste that
+URL in PLai, review what the manifest declares and add the app. The package
+documentation describes
+[the manifest contract](https://github.com/plaisolutions/ui/tree/main/packages/app-client#the-app-manifest).
+
+Until that is available in the dashboard, ask the PLai team to register your
+app. Send them your manifest URL, or these values:
 
 | Field | Value for this demo |
 | --- | --- |
