@@ -16,7 +16,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@plaisolutions/app-client": "^0.1.1",
+    "@plaisolutions/app-client": "^0.2.0",
     "next": "^16.5.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

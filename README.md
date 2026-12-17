@@ -105,30 +105,17 @@ origin. Check yours with:
 curl https://<your-domain>/.well-known/plai-app.json
 ```
 
-PLai is adding self-service registration: an organization admin will paste that
-URL in PLai, review what the manifest declares and add the app. The package
-documentation describes
-[the manifest contract](https://github.com/plaisolutions/ui/tree/main/packages/app-client#the-app-manifest).
+Then, in PLai, an organization owner or admin opens **Organization Settings →
+Apps**, clicks **Add app**, pastes that URL, reviews what the manifest declares
+and the domain the app runs on, and adds it. The package documentation
+describes [the manifest contract](https://github.com/plaisolutions/ui/tree/main/packages/app-client#the-app-manifest).
 
-Until that is available in the dashboard, ask the PLai team to register your
-app. Send them your manifest URL, or these values:
+The route uses `defineManifest`, which type-checks the manifest, and
+`resolveManifest`, which makes its paths absolute on the request's origin.
 
-| Field | Value for this demo |
-| --- | --- |
-| `name` | `Ask an Agent` |
-| `description` | `Ask one of your project's agents a question.` |
-| `category` | one of `ANALYTICS`, `PRODUCTIVITY`, `COMMUNICATION`, `INTEGRATION`, `ORGANIZATION`, `OTHER` |
-| `iframe_url` | the full URL of your embed page, e.g. `https://ask-agent.example.com/embed` |
-| `icon_url` | optional, an image URL |
-| `default_config` | `{ "agent_id": "" }` |
-
-`default_config` is the configuration form: PLai shows one field per key when
-a project admin sets the app up, and guesses the input type from the value
-(string, number, boolean). Keys whose name contains `key`, `secret`, `token`,
-`password` or `credential` are shown as password fields.
-
-The PLai team then makes the app available to the organizations that should
-see it.
+When you change the manifest (a new setting, a new name), admins see the
+differences with **Check for updates** in the app's menu and apply them. PLai
+never applies a new version on its own.
 
 ### 2. Set it up in a project
 
